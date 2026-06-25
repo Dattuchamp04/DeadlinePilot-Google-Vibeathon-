@@ -1,0 +1,29 @@
+{
+  "collections": [
+    {
+      "name": "tasks",
+      "description": "User tasks.",
+      "fields": [
+        { "name": "userId", "type": "string", "description": "ID of the user who owns the task." },
+        { "name": "title", "type": "string", "description": "Task title." },
+        { "name": "completed", "type": "boolean", "description": "Task completion status." },
+        { "name": "dueDate", "type": "string", "description": "Task due date." }
+      ],
+      "rules": [
+        { "action": "read", "condition": "request.auth != null && request.auth.uid == resource.data.userId" },
+        { "action": "write", "condition": "request.auth != null && request.auth.uid == request.resource.data.userId" }
+      ]
+    },
+    {
+      "name": "agentState",
+      "description": "User agent state.",
+      "fields": [
+        { "name": "latestCycle", "type": "object", "description": "Latest agent cycle data." }
+      ],
+      "rules": [
+        { "action": "read", "condition": "request.auth != null && request.auth.uid == document" },
+        { "action": "write", "condition": "request.auth != null && request.auth.uid == document" }
+      ]
+    }
+  ]
+}
